@@ -33,7 +33,6 @@ def _safe_load_json(path: Path) -> dict[str, Any] | None:
         return raw
 
 
-
 class BaselineManager:
     """
     Persists and retrieves baselines for a named suite.
@@ -108,8 +107,7 @@ class BaselineManager:
         if not path.exists():
             available = self.list_tags(suite_name)
             raise FileNotFoundError(
-                f"Baseline '{tag}' not found for suite '{suite_name}'. "
-                f"Available: {available}"
+                f"Baseline '{tag}' not found for suite '{suite_name}'. Available: {available}"
             )
         data = json.loads(path.read_text(encoding="utf-8"))
         return Baseline.model_validate(data)
@@ -152,12 +150,14 @@ class BaselineManager:
             for f in sorted(suite_dir.glob("*.json"), key=lambda p: p.stat().st_mtime):
                 data = _safe_load_json(f)
                 if data is not None:
-                    entries.append({
-                        "tag": data.get("tag", f.stem),
-                        "created_at": data.get("created_at", ""),
-                        "notes": data.get("notes", ""),
-                        "cases": len(data.get("entries", {})),
-                    })
+                    entries.append(
+                        {
+                            "tag": data.get("tag", f.stem),
+                            "created_at": data.get("created_at", ""),
+                            "notes": data.get("notes", ""),
+                            "cases": len(data.get("entries", {})),
+                        }
+                    )
             if entries:
                 result[suite_dir.name] = entries
         return result
@@ -209,17 +209,19 @@ class BaselineManager:
             if output_changed:
                 sim = _try_semantic_similarity(base.raw_output, current.raw_output)
 
-            diff_entries.append(DiffEntry(
-                case_id=case_id,
-                baseline_output=base.raw_output,
-                current_output=current.raw_output,
-                baseline_verdict=base.verdict,
-                current_verdict=current.verdict.value,
-                semantic_similarity=sim,
-                regression=regression,
-                improvement=improvement,
-                changed=changed,
-            ))
+            diff_entries.append(
+                DiffEntry(
+                    case_id=case_id,
+                    baseline_output=base.raw_output,
+                    current_output=current.raw_output,
+                    baseline_verdict=base.verdict,
+                    current_verdict=current.verdict.value,
+                    semantic_similarity=sim,
+                    regression=regression,
+                    improvement=improvement,
+                    changed=changed,
+                )
+            )
 
         return BaselineDiff(
             baseline_tag=baseline.tag,
@@ -231,6 +233,7 @@ class BaselineManager:
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
+
 
 def _sanitize(name: str) -> str:
     """Make a string safe for use as a filename."""

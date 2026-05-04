@@ -97,9 +97,7 @@ class LLMJudgeEvaluator(BaseEvaluator):
         # Parse the JSON response
         match = _JSON_RE.search(raw_text)
         if not match:
-            return self._error(
-                f"Judge did not return valid JSON. Raw response: {raw_text[:300]}"
-            )
+            return self._error(f"Judge did not return valid JSON. Raw response: {raw_text[:300]}")
 
         try:
             data = json.loads(match.group())

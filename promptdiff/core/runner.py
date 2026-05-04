@@ -60,10 +60,7 @@ class PromptRunner:
         semaphore = asyncio.Semaphore(self.concurrency)
 
         async with ResponseCache() as cache:
-            tasks = [
-                self._run_case(case, cache, semaphore)
-                for case in self.suite.cases
-            ]
+            tasks = [self._run_case(case, cache, semaphore) for case in self.suite.cases]
             results = await asyncio.gather(*tasks, return_exceptions=False)
 
         suite_result.results = list(results)
@@ -207,10 +204,7 @@ class PromptRunner:
         evaluators: list[EvaluatorConfig],
         provider_cfg: Any,
     ) -> list[EvaluatorResult]:
-        tasks = [
-            self._run_single_evaluator(output, ev_cfg, provider_cfg)
-            for ev_cfg in evaluators
-        ]
+        tasks = [self._run_single_evaluator(output, ev_cfg, provider_cfg) for ev_cfg in evaluators]
         return list(await asyncio.gather(*tasks))
 
     async def _run_single_evaluator(

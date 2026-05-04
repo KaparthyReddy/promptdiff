@@ -27,10 +27,10 @@ if TYPE_CHECKING:
     from promptdiff.models.baseline import BaselineDiff
 
 _VERDICT_STYLE: dict[Verdict, tuple[str, str]] = {
-    Verdict.PASS:  ("✓", "bold green"),
-    Verdict.FAIL:  ("✗", "bold red"),
+    Verdict.PASS: ("✓", "bold green"),
+    Verdict.FAIL: ("✗", "bold red"),
     Verdict.ERROR: ("⚠", "bold yellow"),
-    Verdict.SKIP:  ("⊘", "dim"),
+    Verdict.SKIP: ("⊘", "dim"),
 }
 
 _PREVIEW_LEN = 300
@@ -62,9 +62,7 @@ class TerminalReporter:
         self._print_summary(result)
 
     def _print_header(self, result: SuiteResult) -> None:
-        title = (
-            f"[bold cyan]promptdiff[/] — [italic]{result.suite_name}[/] v{result.suite_version}"
-        )
+        title = f"[bold cyan]promptdiff[/] — [italic]{result.suite_name}[/] v{result.suite_version}"
         self.console.print(Panel(title, expand=False))
 
     def _print_results_table(self, result: SuiteResult, show_output: bool) -> None:
@@ -90,8 +88,10 @@ class TerminalReporter:
             best_score = _best_score(r)
             score_str = f"{best_score:.2f}" if best_score is not None else "—"
             tokens_str = str(r.total_tokens) if r.total_tokens else "—"
-            detail = r.failure_reason if r.verdict != Verdict.PASS else (
-                r.description[:_DESC_TRUNCATE] if r.description else ""
+            detail = (
+                r.failure_reason
+                if r.verdict != Verdict.PASS
+                else (r.description[:_DESC_TRUNCATE] if r.description else "")
             )
             if r.cached:
                 detail = f"[dim](cached)[/dim] {detail}"
@@ -185,6 +185,7 @@ class TerminalReporter:
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
+
 
 def _best_score(r: TestResult) -> float | None:
     scores = [ev.score for ev in r.evaluator_results if ev.score is not None]

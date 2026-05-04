@@ -70,9 +70,7 @@ class SemanticEvaluator(BaseEvaluator):
             return self._error(str(exc))
 
         passed = score >= config.threshold
-        msg = (
-            f"Similarity {score:.3f} {'≥' if passed else '<'} threshold {config.threshold:.2f}"
-        )
+        msg = f"Similarity {score:.3f} {'≥' if passed else '<'} threshold {config.threshold:.2f}"
         if passed:
             return self._pass(score=score, message=msg, threshold=config.threshold)
         return self._fail(score=score, message=msg, threshold=config.threshold)

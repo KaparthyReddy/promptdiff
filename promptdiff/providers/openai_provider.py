@@ -31,9 +31,7 @@ class OpenAIProvider(BaseProvider):
     def _get_api_key(self, config: ProviderConfig) -> str:
         key = config.extra.get("api_key") or get_settings().openai_api_key
         if not key:
-            raise OSError(
-                "OpenAI API key not found. Set OPENAI_API_KEY or PD_OPENAI_API_KEY."
-            )
+            raise OSError("OpenAI API key not found. Set OPENAI_API_KEY or PD_OPENAI_API_KEY.")
         return key
 
     def _build_payload(

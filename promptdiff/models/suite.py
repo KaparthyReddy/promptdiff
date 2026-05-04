@@ -10,6 +10,7 @@ import yaml
 
 # ── Provider ───────────────────────────────────────────────────────────────────
 
+
 class ProviderConfig(BaseModel):
     """LLM provider + model settings."""
 
@@ -23,6 +24,7 @@ class ProviderConfig(BaseModel):
 
 # ── Messages ───────────────────────────────────────────────────────────────────
 
+
 class Message(BaseModel):
     """A single chat message."""
 
@@ -32,11 +34,12 @@ class Message(BaseModel):
 
 # ── Evaluators ─────────────────────────────────────────────────────────────────
 
+
 class ExactEvaluatorConfig(BaseModel):
     type: Literal["exact"]
     expected: str
     case_sensitive: bool = True
-    contains: bool = False        # True → expected is a substring, not full match
+    contains: bool = False  # True → expected is a substring, not full match
     strip_whitespace: bool = True
 
 
@@ -50,7 +53,7 @@ class SemanticEvaluatorConfig(BaseModel):
 class RegexEvaluatorConfig(BaseModel):
     type: Literal["regex"]
     pattern: str
-    match: bool = True            # True → pattern must match; False → must NOT match
+    match: bool = True  # True → pattern must match; False → must NOT match
     flags: list[str] = Field(default_factory=list)  # e.g. ["IGNORECASE"]
 
 
@@ -79,6 +82,7 @@ EvaluatorConfig = (
 
 # ── Defaults ───────────────────────────────────────────────────────────────────
 
+
 class SuiteDefaults(BaseModel):
     """Default settings applied to every case unless overridden."""
 
@@ -90,12 +94,13 @@ class SuiteDefaults(BaseModel):
 
 # ── Test Case ──────────────────────────────────────────────────────────────────
 
+
 class TestCase(BaseModel):
     """A single test case in the suite."""
 
     id: str = Field(pattern=r"^[a-zA-Z0-9_\-]+$")
     description: str = ""
-    system: str | None = None        # per-case system prompt override
+    system: str | None = None  # per-case system prompt override
     messages: list[Message] = Field(min_length=1)
     provider: ProviderConfig | None = None  # per-case provider override
     evaluators: list[EvaluatorConfig] = Field(default_factory=list)
@@ -113,6 +118,7 @@ class TestCase(BaseModel):
 
 
 # ── Suite ──────────────────────────────────────────────────────────────────────
+
 
 class TestSuite(BaseModel):
     """Top-level test suite, typically loaded from a YAML file."""

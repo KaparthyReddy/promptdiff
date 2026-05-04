@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field, computed_field
 class Verdict(str, Enum):
     PASS = "pass"  # noqa: S105
     FAIL = "fail"
-    ERROR = "error"   # evaluator or provider threw an exception
+    ERROR = "error"  # evaluator or provider threw an exception
     SKIP = "skip"
 
 
@@ -21,9 +21,9 @@ class EvaluatorResult(BaseModel):
 
     evaluator_type: str
     verdict: Verdict
-    score: float | None = None          # numeric score where applicable (0.0-1.0)
+    score: float | None = None  # numeric score where applicable (0.0-1.0)
     threshold: float | None = None
-    message: str = ""                   # human-readable pass/fail detail
+    message: str = ""  # human-readable pass/fail detail
     metadata: dict[str, Any] = Field(default_factory=dict)
 
 
@@ -33,9 +33,9 @@ class TestResult(BaseModel):
     case_id: str
     description: str = ""
     verdict: Verdict
-    raw_output: str                     # raw LLM response text
+    raw_output: str  # raw LLM response text
     evaluator_results: list[EvaluatorResult] = Field(default_factory=list)
-    failure_reason: str = ""            # populated on FAIL/ERROR
+    failure_reason: str = ""  # populated on FAIL/ERROR
     duration_ms: float = 0.0
     provider_name: str = ""
     model_name: str = ""
@@ -43,7 +43,7 @@ class TestResult(BaseModel):
     completion_tokens: int = 0
     cached: bool = False
     tags: list[str] = Field(default_factory=list)
-    error: str | None = None            # exception info on ERROR verdict
+    error: str | None = None  # exception info on ERROR verdict
 
     @computed_field  # type: ignore[prop-decorator]
     @property
@@ -71,7 +71,7 @@ class SuiteResult(BaseModel):
 
     suite_name: str
     suite_version: str
-    run_id: str                         # uuid4 for this specific run
+    run_id: str  # uuid4 for this specific run
     started_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     finished_at: datetime | None = None
     results: list[TestResult] = Field(default_factory=list)

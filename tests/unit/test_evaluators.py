@@ -16,6 +16,7 @@ from promptdiff.models.suite import (
 
 # ── ExactEvaluator ─────────────────────────────────────────────────────────────
 
+
 class TestExactEvaluator:
     @pytest.fixture(autouse=True)
     def ev(self) -> ExactEvaluator:
@@ -66,6 +67,7 @@ class TestExactEvaluator:
 
 # ── RegexEvaluator ─────────────────────────────────────────────────────────────
 
+
 class TestRegexEvaluator:
     @pytest.fixture(autouse=True)
     def ev(self) -> RegexEvaluator:
@@ -110,6 +112,7 @@ class TestRegexEvaluator:
 
 # ── SchemaEvaluator ────────────────────────────────────────────────────────────
 
+
 class TestSchemaEvaluator:
     @pytest.fixture(autouse=True)
     def ev(self) -> SchemaEvaluator:
@@ -117,46 +120,54 @@ class TestSchemaEvaluator:
 
     @pytest.mark.asyncio
     async def test_valid_json_passes(self, ev: SchemaEvaluator) -> None:
-        cfg = SchemaEvaluatorConfig(**{
-            "type": "schema",
-            "schema": {
-                "type": "object",
-                "required": ["name"],
-                "properties": {"name": {"type": "string"}},
-            },
-        })
+        cfg = SchemaEvaluatorConfig(
+            **{
+                "type": "schema",
+                "schema": {
+                    "type": "object",
+                    "required": ["name"],
+                    "properties": {"name": {"type": "string"}},
+                },
+            }
+        )
         result = await ev.evaluate('{"name": "Alice"}', cfg)
         assert result.verdict == Verdict.PASS
 
     @pytest.mark.asyncio
     async def test_invalid_json_fails(self, ev: SchemaEvaluator) -> None:
-        cfg = SchemaEvaluatorConfig(**{
-            "type": "schema",
-            "schema": {"type": "object"},
-        })
+        cfg = SchemaEvaluatorConfig(
+            **{
+                "type": "schema",
+                "schema": {"type": "object"},
+            }
+        )
         result = await ev.evaluate("this is not json", cfg)
         assert result.verdict == Verdict.FAIL
 
     @pytest.mark.asyncio
     async def test_schema_violation_fails(self, ev: SchemaEvaluator) -> None:
-        cfg = SchemaEvaluatorConfig(**{
-            "type": "schema",
-            "schema": {
-                "type": "object",
-                "required": ["name"],
-                "properties": {"name": {"type": "string"}},
-            },
-        })
+        cfg = SchemaEvaluatorConfig(
+            **{
+                "type": "schema",
+                "schema": {
+                    "type": "object",
+                    "required": ["name"],
+                    "properties": {"name": {"type": "string"}},
+                },
+            }
+        )
         result = await ev.evaluate('{"age": 30}', cfg)
         assert result.verdict == Verdict.FAIL
         assert "name" in result.message.lower()
 
     @pytest.mark.asyncio
     async def test_strips_json_fence(self, ev: SchemaEvaluator) -> None:
-        cfg = SchemaEvaluatorConfig(**{
-            "type": "schema",
-            "schema": {"type": "object", "properties": {"x": {"type": "integer"}}},
-        })
-        output = "```json\n{\"x\": 42}\n```"
+        cfg = SchemaEvaluatorConfig(
+            **{
+                "type": "schema",
+                "schema": {"type": "object", "properties": {"x": {"type": "integer"}}},
+            }
+        )
+        output = '```json\n{"x": 42}\n```'
         result = await ev.evaluate(output, cfg)
         assert result.verdict == Verdict.PASS

@@ -29,9 +29,7 @@ class OllamaProvider(BaseProvider):
     provider_name = "ollama"
 
     def _base_url(self, config: ProviderConfig) -> str:
-        return str(
-            config.extra.get("base_url", get_settings().ollama_base_url)
-        ).rstrip("/")
+        return str(config.extra.get("base_url", get_settings().ollama_base_url)).rstrip("/")
 
     def _build_payload(
         self,

@@ -16,7 +16,7 @@ from typing import Any
 class LineDiff:
     """A single line in a unified diff."""
 
-    kind: str          # "equal" | "insert" | "delete" | "replace"
+    kind: str  # "equal" | "insert" | "delete" | "replace"
     old_line: str = ""
     new_line: str = ""
 
@@ -29,7 +29,7 @@ class OutputDiff:
     new_text: str
     line_diffs: list[LineDiff] = field(default_factory=list)
     unified_patch: str = ""
-    char_similarity: float = 0.0        # difflib sequence similarity 0-1
+    char_similarity: float = 0.0  # difflib sequence similarity 0-1
     semantic_similarity: float | None = None  # cosine similarity if available
     is_identical: bool = False
 
@@ -99,13 +99,15 @@ class SemanticDiffer:
         new_lines = new_text.splitlines(keepends=True)
 
         # Unified patch
-        patch_lines = list(difflib.unified_diff(
-            old_lines,
-            new_lines,
-            fromfile=old_label,
-            tofile=new_label,
-            n=self.context_lines,
-        ))
+        patch_lines = list(
+            difflib.unified_diff(
+                old_lines,
+                new_lines,
+                fromfile=old_label,
+                tofile=new_label,
+                n=self.context_lines,
+            )
+        )
         unified_patch = "".join(patch_lines)
 
         # Structured line diff
@@ -114,8 +116,7 @@ class SemanticDiffer:
         for tag, i1, i2, j1, j2 in matcher.get_opcodes():
             if tag == "equal":
                 diffs.extend(
-                    LineDiff(kind="equal", old_line=ln, new_line=ln)
-                    for ln in old_lines[i1:i2]
+                    LineDiff(kind="equal", old_line=ln, new_line=ln) for ln in old_lines[i1:i2]
                 )
             elif tag == "insert":
                 diffs.extend(LineDiff(kind="insert", new_line=ln) for ln in new_lines[j1:j2])
@@ -129,12 +130,10 @@ class SemanticDiffer:
                     for o, n in zip(old_chunk, new_chunk, strict=False)
                 )
                 diffs.extend(
-                    LineDiff(kind="delete", old_line=ln)
-                    for ln in old_chunk[len(new_chunk):]
+                    LineDiff(kind="delete", old_line=ln) for ln in old_chunk[len(new_chunk) :]
                 )
                 diffs.extend(
-                    LineDiff(kind="insert", new_line=ln)
-                    for ln in new_chunk[len(old_chunk):]
+                    LineDiff(kind="insert", new_line=ln) for ln in new_chunk[len(old_chunk) :]
                 )
 
         char_sim = difflib.SequenceMatcher(None, old_text, new_text).ratio()

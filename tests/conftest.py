@@ -18,6 +18,7 @@ from promptdiff.providers.base import CompletionResponse
 
 # ── Provider config helpers ────────────────────────────────────────────────────
 
+
 @pytest.fixture
 def default_provider() -> ProviderConfig:
     return ProviderConfig(name="openai", model="gpt-4o-mini", temperature=0.0)
@@ -34,6 +35,7 @@ def mock_completion() -> CompletionResponse:
 
 
 # ── Suite / case helpers ───────────────────────────────────────────────────────
+
 
 @pytest.fixture
 def simple_case() -> TestCase:
@@ -65,9 +67,7 @@ def multi_case_suite(default_provider: ProviderConfig) -> TestSuite:
         TestCase(
             id=f"tc_{i:03d}",
             messages=[Message(role="user", content=f"Question {i}")],
-            evaluators=[
-                ExactEvaluatorConfig(type="exact", expected=f"Answer {i}", contains=True)
-            ],
+            evaluators=[ExactEvaluatorConfig(type="exact", expected=f"Answer {i}", contains=True)],
             timeout=10.0,
             retry=0,
         )
@@ -77,6 +77,7 @@ def multi_case_suite(default_provider: ProviderConfig) -> TestSuite:
 
 
 # ── Result helpers ─────────────────────────────────────────────────────────────
+
 
 @pytest.fixture
 def passing_result(simple_suite: TestSuite) -> SuiteResult:
@@ -135,8 +136,7 @@ def failing_result(simple_suite: TestSuite) -> SuiteResult:
                         verdict=Verdict.FAIL,
                         score=0.0,
                         message=(
-                            "Expected (contains): 'Paris'"
-                            "\nGot: 'London is the capital of the UK.'"
+                            "Expected (contains): 'Paris'\nGot: 'London is the capital of the UK.'"
                         ),
                     )
                 ],
@@ -152,6 +152,7 @@ def failing_result(simple_suite: TestSuite) -> SuiteResult:
 
 # ── Filesystem helpers ─────────────────────────────────────────────────────────
 
+
 @pytest.fixture
 def tmp_suite_file(tmp_path: Path, simple_suite: TestSuite) -> Path:
     """Write a simple suite to a temp YAML file and return its path."""
@@ -166,8 +167,7 @@ def tmp_suite_file(tmp_path: Path, simple_suite: TestSuite) -> Path:
                 "id": simple_suite.cases[0].id,
                 "description": simple_suite.cases[0].description,
                 "messages": [
-                    {"role": m.role, "content": m.content}
-                    for m in simple_suite.cases[0].messages
+                    {"role": m.role, "content": m.content} for m in simple_suite.cases[0].messages
                 ],
                 "evaluators": [{"type": "exact", "expected": "Paris", "contains": True}],
             }

@@ -45,10 +45,10 @@ class DiffEntry(BaseModel):
     current_output: str
     baseline_verdict: str
     current_verdict: str
-    semantic_similarity: float | None = None    # if semantic module available
-    regression: bool = False                    # True if was PASS, now FAIL
-    improvement: bool = False                   # True if was FAIL, now PASS
-    changed: bool = False                       # output changed but verdict same
+    semantic_similarity: float | None = None  # if semantic module available
+    regression: bool = False  # True if was PASS, now FAIL
+    improvement: bool = False  # True if was FAIL, now PASS
+    changed: bool = False  # output changed but verdict same
 
 
 class BaselineDiff(BaseModel):
@@ -58,7 +58,7 @@ class BaselineDiff(BaseModel):
     suite_name: str
     generated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     entries: list[DiffEntry] = Field(default_factory=list)
-    new_cases: list[str] = Field(default_factory=list)    # in current but not baseline
+    new_cases: list[str] = Field(default_factory=list)  # in current but not baseline
     removed_cases: list[str] = Field(default_factory=list)  # in baseline but not current
 
     @property

@@ -56,6 +56,7 @@ def main(
 
 # ── run ───────────────────────────────────────────────────────────────────────
 
+
 @app.command()
 def run(
     suite_path: Annotated[Path, typer.Argument(help="Path to the YAML suite file.")],
@@ -178,6 +179,7 @@ def run(
 
 # ── baseline subcommands ───────────────────────────────────────────────────────
 
+
 @baseline_app.command("save")
 def baseline_save(
     suite_path: Annotated[Path, typer.Argument(help="Path to the YAML suite file.")],
@@ -261,6 +263,7 @@ def baseline_delete(
 
 # ── diff ──────────────────────────────────────────────────────────────────────
 
+
 @app.command()
 def diff(
     suite_path: Annotated[Path, typer.Argument(help="Path to the YAML suite file.")],
@@ -294,6 +297,7 @@ def diff(
 
 
 # ── doctor ────────────────────────────────────────────────────────────────────
+
 
 @app.command()
 def doctor(
@@ -338,17 +342,21 @@ def doctor(
         console.print("\n[bold]Suite validation:[/]")
         try:
             from promptdiff.models.suite import TestSuite
+
             suite = TestSuite.from_yaml(suite_path)
             console.print(f"  [green]✓[/] {suite.name} — {len(suite.cases)} cases, schema valid")
         except Exception as exc:
             console.print(f"  [red]✗[/] {exc}")
             ok = False
 
-    console.print(f"\n[{'green' if ok else 'red'}]{'All checks passed.' if ok else 'Some checks failed.'}[/]")  # noqa: E501
+    console.print(
+        f"\n[{'green' if ok else 'red'}]{'All checks passed.' if ok else 'Some checks failed.'}[/]"
+    )
     raise typer.Exit(0 if ok else 1)
 
 
 # ── init ──────────────────────────────────────────────────────────────────────
+
 
 @app.command()
 def init(
@@ -414,6 +422,7 @@ cases:
 
 
 # ── cache subcommands ─────────────────────────────────────────────────────────
+
 
 @cache_app.command("stats")
 def cache_stats() -> None:

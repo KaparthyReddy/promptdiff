@@ -217,11 +217,13 @@ class TestRunnerCache:
 
         db_path = tmp_path / "cache.db"  # type: ignore[operator]
 
-        with patch("promptdiff.providers.openai_provider.OpenAIProvider.complete", mock_provider), \
-             patch("promptdiff.core.runner.ResponseCache", lambda: ResponseCache(db_path=db_path)):
+        with (
+            patch("promptdiff.providers.openai_provider.OpenAIProvider.complete", mock_provider),
+            patch("promptdiff.core.runner.ResponseCache", lambda: ResponseCache(db_path=db_path)),
+        ):
             runner = PromptRunner(suite, use_cache=True)
-            await runner.run()          # first run — populates cache
-            await runner.run()          # second run — should hit cache
+            await runner.run()  # first run — populates cache
+            await runner.run()  # second run — should hit cache
 
         # Provider called only once despite two runs
         assert mock_provider.call_count == 1

@@ -107,8 +107,7 @@ class EvaluatorRegistry:
         cls._bootstrap()
         if type_name not in cls._registry:
             raise KeyError(
-                f"No evaluator registered for type '{type_name}'. "
-                f"Available: {list(cls._registry)}"
+                f"No evaluator registered for type '{type_name}'. Available: {list(cls._registry)}"
             )
         return cls._registry[type_name]
 

@@ -31,9 +31,7 @@ class GeminiProvider(BaseProvider):
     def _get_api_key(self, config: ProviderConfig) -> str:
         key = config.extra.get("api_key") or get_settings().google_api_key
         if not key:
-            raise OSError(
-                "Google API key not found. Set GOOGLE_API_KEY or PD_GOOGLE_API_KEY."
-            )
+            raise OSError("Google API key not found. Set GOOGLE_API_KEY or PD_GOOGLE_API_KEY.")
         return key
 
     def _convert_messages(
@@ -51,10 +49,12 @@ class GeminiProvider(BaseProvider):
                 system_instruction = msg["content"]
                 continue
             gemini_role = "user" if role == "user" else "model"
-            contents.append({
-                "role": gemini_role,
-                "parts": [{"text": msg["content"]}],
-            })
+            contents.append(
+                {
+                    "role": gemini_role,
+                    "parts": [{"text": msg["content"]}],
+                }
+            )
         return contents, system_instruction
 
     @retry(
@@ -91,10 +91,7 @@ class GeminiProvider(BaseProvider):
             data = resp.json()
 
         candidate = data["candidates"][0]
-        text = "".join(
-            p.get("text", "")
-            for p in candidate.get("content", {}).get("parts", [])
-        )
+        text = "".join(p.get("text", "") for p in candidate.get("content", {}).get("parts", []))
         usage = data.get("usageMetadata", {})
 
         return CompletionResponse(
