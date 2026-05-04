@@ -63,8 +63,7 @@ dev = [
     "respx>=0.21.0",
     "faker>=24.0.0",
     "time-machine>=2.14.0",
-    "types-PyYAML>=6.0.0",
-    "types-Jinja2>=3.0.0",
+    "types-PyYAML>=6.0.0"
 ]
 
 [project.scripts]
