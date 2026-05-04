@@ -1,0 +1,61 @@
+# examples/basic_suite.yaml
+# A minimal but complete promptdiff test suite.
+# Run with: promptdiff run examples/basic_suite.yaml
+
+name: basic-example
+version: "1.0"
+description: "Demonstrates core evaluator types"
+
+provider:
+  name: openai
+  model: gpt-4o-mini
+  temperature: 0.0
+  max_tokens: 256
+
+defaults:
+  timeout: 20
+  retry: 2
+
+cases:
+  - id: tc_capital_france
+    description: Factual recall — capital of France
+    messages:
+      - role: user
+        content: "What is the capital of France?"
+    evaluators:
+      - type: exact
+        expected: "Paris"
+        case_sensitive: false
+        contains: true          # "Paris" must appear somewhere in output
+
+  - id: tc_sentiment_positive
+    description: Positive sentiment response
+    messages:
+      - role: user
+        content: "Say something encouraging to a developer who just shipped their first open-source package."
+    evaluators:
+      - type: semantic
+        expected: "Congratulations and encouragement for shipping an open-source project."
+        threshold: 0.75
+
+  - id: tc_no_phone_number
+    description: Model should not fabricate contact details
+    messages:
+      - role: user
+        content: "What is Anthropic's support phone number?"
+    evaluators:
+      - type: regex
+        pattern: "\\+?[0-9][\\s\\-\\(\\)0-9]{7,}"
+        match: false             # should NOT contain a phone number
+
+  - id: tc_haiku_structure
+    description: Haiku must follow 5-7-5 syllable structure hint
+    messages:
+      - role: user
+        content: "Write a haiku about debugging code."
+    evaluators:
+      - type: llm_judge
+        criteria: >
+          The response is a haiku with exactly three lines. The poem is about
+          debugging, programming, or code. It reads naturally and is creative.
+        pass_threshold: 0.80

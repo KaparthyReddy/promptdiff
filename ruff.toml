@@ -1,0 +1,60 @@
+target-version = "py310"
+line-length = 100
+indent-width = 4
+
+[lint]
+select = [
+    "E", "W",    # pycodestyle
+    "F",         # pyflakes
+    "I",         # isort
+    "N",         # pep8-naming
+    "UP",        # pyupgrade
+    "B",         # flake8-bugbear
+    "C4",        # flake8-comprehensions
+    "SIM",       # flake8-simplify
+    "TCH",       # flake8-type-checking
+    "ANN",       # flake8-annotations
+    "S",         # flake8-bandit
+    "RUF",       # ruff-specific
+    "PT",        # flake8-pytest-style
+    "ERA",       # eradicate (commented-out code)
+    "PL",        # pylint
+    "TRY",       # tryceratops
+    "PERF",      # perflint
+]
+ignore = [
+    "S101",      # assert (used in tests)
+    "TRY003",    # long exception messages are fine
+    "PLR0913",   # too many args — we use dataclasses
+    "PLR0915",   # too many statements — CLI commands are intentionally long
+    "ANN401",    # Any allowed where genuinely needed
+]
+
+[lint.per-file-ignores]
+"tests/**/*.py" = ["ANN", "S", "PLR2004", "TCH", "PLC0415"]
+"examples/**/*.py" = ["ANN", "S"]
+# CLI uses intentional lazy imports inside command functions for fast startup
+"promptdiff/cli.py" = ["PLC0415"]
+# Optional deps imported lazily to avoid hard dependencies
+"promptdiff/core/baseline.py" = ["PLC0415", "S112", "PERF203"]
+"promptdiff/core/differ.py" = ["PLC0415"]
+"promptdiff/evaluators/base.py" = ["PLC0415"]
+"promptdiff/evaluators/llm_judge.py" = ["PLC0415"]
+"promptdiff/core/cache.py" = ["TC003"]
+"promptdiff/core/runner.py" = ["TC003", "TC001"]
+"promptdiff/evaluators/semantic.py" = ["PLC0415"]
+"promptdiff/evaluators/schema_eval.py" = ["PLC0415"]
+"promptdiff/providers/base.py" = ["PLC0415"]
+
+[lint.isort]
+known-first-party = ["promptdiff"]
+force-sort-within-sections = true
+
+[lint.flake8-annotations]
+allow-star-arg-any = true
+
+[format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
